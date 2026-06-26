@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <FontFamily x:Key="FontFamilyUi">Segoe UI, Microsoft YaHei UI</FontFamily>
+
+    <sys:Double x:Key="FontSizeTitleLg">22</sys:Double>
+    <sys:Double x:Key="FontSizeTitleMd">18</sys:Double>
+    <sys:Double x:Key="FontSizeBody">14</sys:Double>
+    <sys:Double x:Key="FontSizeCaption">12</sys:Double>
+
+    <Style x:Key="TextTitleLg" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FontFamilyUi}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeTitleLg}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource ClrTitle}"/>
+    </Style>
+
+    <Style x:Key="TextTitleMd" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FontFamilyUi}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeTitleMd}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource ClrTitle}"/>
+    </Style>
+
+    <Style x:Key="TextBody" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FontFamilyUi}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}"/>
+        <Setter Property="Foreground" Value="{StaticResource ClrText}"/>
+    </Style>
+
+    <Style x:Key="TextCaption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FontFamilyUi}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}"/>
+        <Setter Property="Foreground" Value="{StaticResource ClrSubText}"/>
+    </Style>
+
+</ResourceDictionary>

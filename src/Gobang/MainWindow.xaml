@@ -1,0 +1,163 @@
+<Window x:Class="Gobang.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Gobang.Controls"
+        xmlns:models="clr-namespace:Gobang.Models;assembly=Gobang.Core"
+        Title="五子棋"
+        Width="1240"
+        Height="860"
+        MinWidth="1020"
+        MinHeight="740"
+        Background="{StaticResource BrushAppBackground}"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="292"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧：标题 + 棋盘 -->
+        <Grid Grid.Column="0" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="4,0,0,12">
+                <TextBlock Text="五子棋"
+                           FontFamily="{StaticResource FontFamilyUi}"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource ClrTitle}"/>
+                <TextBlock Text="人机对战"
+                           FontFamily="{StaticResource FontFamilyUi}"
+                           FontSize="12"
+                           Foreground="{StaticResource ClrMuted}"
+                           Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <Border Grid.Row="1" Style="{StaticResource BoardHostStyle}">
+                <Grid>
+                    <controls:BoardControl x:Name="Board"
+                                           ViewModel="{Binding}"
+                                           CellClicked="OnBoardCellClicked"/>
+
+                    <Border HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Margin="0,0,0,12"
+                            Background="{StaticResource ClrCard}"
+                            BorderBrush="{StaticResource ClrBorder}"
+                            BorderThickness="1"
+                            CornerRadius="20"
+                            Padding="16,10"
+                            Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <ProgressBar IsIndeterminate="True"
+                                         Width="88"
+                                         Height="3"
+                                         Margin="0,0,12,0"
+                                         VerticalAlignment="Center"
+                                         Foreground="{StaticResource ClrPrimary}"
+                                         Background="{StaticResource ClrPrimarySoft}"/>
+                            <TextBlock Text="思考中…"
+                                       Style="{StaticResource TextBody}"
+                                       Foreground="{StaticResource ClrSubText}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 右侧：操作面板 -->
+        <Border Grid.Column="1" Style="{StaticResource SidebarCardStyle}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <Border Style="{StaticResource StatusBadgeStyle}" Margin="0,0,0,18">
+                        <StackPanel>
+                            <TextBlock Text="{Binding StatusText}"
+                                       Style="{StaticResource TextTitleMd}"
+                                       Foreground="{StaticResource ClrTitle}"/>
+                            <TextBlock Text="{Binding HintText}"
+                                       Style="{StaticResource TextBody}"
+                                       Margin="0,6,0,0"
+                                       TextWrapping="Wrap"
+                                       Foreground="{StaticResource ClrSubText}"
+                                       LineHeight="20"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="执子" Style="{StaticResource SectionHeaderStyle}"/>
+                    <UniformGrid Columns="2" Margin="0,0,0,18">
+                        <RadioButton Content="执黑 · 先手"
+                                     GroupName="Color"
+                                     Margin="0,0,5,0"
+                                     Style="{StaticResource SegmentOptionStyle}"
+                                     IsChecked="{Binding IsHumanBlack, Mode=TwoWay}"/>
+                        <RadioButton x:Name="PlayWhiteRadio"
+                                     Content="执白 · 后手"
+                                     GroupName="Color"
+                                     Margin="5,0,0,0"
+                                     Style="{StaticResource SegmentOptionStyle}"
+                                     Checked="OnPlayWhiteChecked"/>
+                    </UniformGrid>
+
+                    <TextBlock Text="难度" Style="{StaticResource SectionHeaderStyle}"/>
+                    <UniformGrid Columns="2" Margin="0,0,0,6">
+                        <RadioButton Content="入门"
+                                     GroupName="Difficulty"
+                                     Tag="{x:Static models:AiDifficulty.Beginner}"
+                                     Margin="0,0,4,6"
+                                     Style="{StaticResource DifficultyOptionStyle}"
+                                     Checked="OnDifficultyChecked"/>
+                        <RadioButton Content="普通"
+                                     GroupName="Difficulty"
+                                     Tag="{x:Static models:AiDifficulty.Normal}"
+                                     Margin="4,0,0,6"
+                                     Style="{StaticResource DifficultyOptionStyle}"
+                                     IsChecked="True"
+                                     Checked="OnDifficultyChecked"/>
+                        <RadioButton Content="专家"
+                                     GroupName="Difficulty"
+                                     Tag="{x:Static models:AiDifficulty.Expert}"
+                                     Margin="0,0,4,0"
+                                     Style="{StaticResource DifficultyOptionStyle}"
+                                     Checked="OnDifficultyChecked"/>
+                        <RadioButton Content="大师"
+                                     GroupName="Difficulty"
+                                     Tag="{x:Static models:AiDifficulty.Master}"
+                                     Margin="4,0,0,0"
+                                     Style="{StaticResource DifficultyOptionStyle}"
+                                     Checked="OnDifficultyChecked"/>
+                    </UniformGrid>
+                    <TextBlock Text="难度越高，搜索更深、分支更广"
+                               Style="{StaticResource TextCaption}"
+                               Foreground="{StaticResource ClrMuted}"
+                               Margin="0,0,0,18"/>
+
+                    <TextBlock Text="规则" Style="{StaticResource SectionHeaderStyle}"/>
+                    <CheckBox Content="黑棋禁手（三三 · 四四 · 长连）"
+                              Style="{StaticResource FlatCheckBoxStyle}"
+                              IsChecked="{Binding EnableForbiddenMoves, Mode=TwoWay}"
+                              Margin="0,0,0,18"/>
+
+                    <TextBlock Text="操作" Style="{StaticResource SectionHeaderStyle}"/>
+                    <controls:FlatButton Content="新对局"
+                                         Style="{StaticResource FlatButtonPrimaryStyle}"
+                                         Margin="0,0,0,8"
+                                         Command="{Binding NewGameCommand}"/>
+                    <controls:FlatButton Content="悔棋"
+                                         Style="{StaticResource FlatButtonSecondaryStyle}"
+                                         Command="{Binding UndoCommand}"/>
+
+                    <TextBlock Margin="0,16,0,0"
+                               TextWrapping="Wrap"
+                               LineHeight="18"
+                               Style="{StaticResource TextCaption}"
+                               Foreground="{StaticResource ClrMuted}"
+                               Text="15×15 标准棋盘，先连成五子获胜。禁手仅约束黑棋。"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

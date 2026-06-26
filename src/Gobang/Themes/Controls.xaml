@@ -1,0 +1,100 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- CheckBox -->
+  <Style x:Key="FlatCheckBoxStyle" TargetType="CheckBox">
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilyUi}"/>
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}"/>
+    <Setter Property="Foreground" Value="{StaticResource ClrText}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal">
+            <Border x:Name="Box"
+                    Width="20" Height="20"
+                    CornerRadius="6"
+                    Background="{StaticResource ClrFieldBg}"
+                    BorderBrush="{StaticResource ClrFieldBorder}"
+                    BorderThickness="1"
+                    Margin="0,0,10,0">
+              <Path x:Name="CheckMark"
+                    Data="M 4,10 L 8,14 L 14,6"
+                    Stroke="{StaticResource ClrPrimary}"
+                    StrokeThickness="2"
+                    Visibility="Collapsed"
+                    Margin="1"/>
+            </Border>
+            <ContentPresenter VerticalAlignment="Center"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Box" Property="Background" Value="{StaticResource ClrPrimaryTint}"/>
+              <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource ClrFocusRing}"/>
+              <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource ClrFocusRing}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Segmented option (RadioButton) -->
+  <Style x:Key="SegmentOptionStyle" TargetType="RadioButton">
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilyUi}"/>
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}"/>
+    <Setter Property="Foreground" Value="{StaticResource ClrText}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Root"
+                  Background="{StaticResource ClrFieldBg}"
+                  BorderBrush="{StaticResource ClrFieldBorder}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="12,10"
+                  MinHeight="40">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Root" Property="Background" Value="{StaticResource ClrPrimarySoft}"/>
+              <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource ClrFocusRing}"/>
+              <Setter Property="Foreground" Value="{StaticResource ClrPrimaryPressed}"/>
+              <Setter Property="FontWeight" Value="SemiBold"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource ClrFocusRing}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Difficulty pill -->
+  <Style x:Key="DifficultyOptionStyle" TargetType="RadioButton" BasedOn="{StaticResource SegmentOptionStyle}">
+    <Setter Property="Padding" Value="10,8"/>
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}"/>
+  </Style>
+
+  <!-- ComboBox -->
+  <Style x:Key="FlatComboBoxStyle" TargetType="ComboBox">
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilyUi}"/>
+    <Setter Property="FontSize" Value="{StaticResource FontSizeBody}"/>
+    <Setter Property="Foreground" Value="{StaticResource ClrText}"/>
+    <Setter Property="Background" Value="{StaticResource ClrFieldBg}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource ClrFieldBorder}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="Height" Value="{StaticResource MetricControlHeight}"/>
+  </Style>
+
+</ResourceDictionary>
